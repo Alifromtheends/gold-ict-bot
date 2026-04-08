@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-04-08T01:24:45.493260+00:00",
+  "seed": 42,
+  "n_bars": 1200,
+  "checks": [
+    {
+      "name": "import::gold_smc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "import::gold_strategy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "import::gold_backtest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "import::gold_news",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.ema_period",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.adx_filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.adx_threshold",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.macd_filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.atr_period",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.atr_sl_multiplier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::strategy.news_pause_minutes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::risk.risk_pct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::risk.max_sl_dollars",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "config::risk.min_sl_dollars",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data::synthetic_generated",
+      "passed": true,
+      "detail": "H1=1200 H4=300 Silver=1200 bars"
+    },
+    {
+      "name": "indicator::ATR",
+      "passed": true,
+      "detail": "last=17.976"
+    },
+    {
+      "name": "indicator::ADX",
+      "passed": true,
+      "detail": "last=36.20"
+    },
+    {
+      "name": "indicator::MACD",
+      "passed": true,
+      "detail": "macd_line last=-16.724"
+    },
+    {
+      "name": "indicator::EMA_trend",
+      "passed": true,
+      "detail": "trend=bearish"
+    },
+    {
+      "name": "indicator::adx_strong_trend",
+      "passed": true,
+      "detail": "result=True"
+    },
+    {
+      "name": "strategy::evaluate_no_crash",
+      "passed": true,
+      "detail": "signal=sell@3001.41"
+    },
+    {
+      "name": "signal::sl_side",
+      "passed": true,
+      "detail": "dir=sell entry=3001.41 sl=3024.27"
+    },
+    {
+      "name": "signal::tp_order",
+      "passed": true,
+      "detail": "tp1=2967.13 tp2=2932.84 tp3=2887.13"
+    },
+    {
+      "name": "signal::lot_range",
+      "passed": true,
+      "detail": "lot=0.04"
+    },
+    {
+      "name": "backtest::completes",
+      "passed": true,
+      "detail": "21 trades generated"
+    },
+    {
+      "name": "backtest::trade_count",
+      "passed": true,
+      "detail": "21 trades (need \u2265 3)"
+    },
+    {
+      "name": "backtest::equity_length",
+      "passed": true,
+      "detail": "equity=22 trades=21"
+    },
+    {
+      "name": "backtest::equity_starts_at_initial",
+      "passed": true,
+      "detail": "equity[0]=10000.0"
+    },
+    {
+      "name": "backtest::equity_no_nan",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "trades::sl_side_all",
+      "passed": true,
+      "detail": "all OK"
+    },
+    {
+      "name": "trades::tp_order_all",
+      "passed": true,
+      "detail": "all OK"
+    },
+    {
+      "name": "trades::valid_outcomes",
+      "passed": true,
+      "detail": "all OK"
+    },
+    {
+      "name": "trades::both_directions",
+      "passed": true,
+      "detail": "directions found: {'sell', 'buy'}"
+    },
+    {
+      "name": "trades::lot_range",
+      "passed": true,
+      "detail": "all in (0, 10]"
+    },
+    {
+      "name": "json::serializable",
+      "passed": true,
+      "detail": "5147 bytes"
+    },
+    {
+      "name": "json::summary_keys",
+      "passed": true,
+      "detail": "all present"
+    }
+  ],
+  "sim_stats": {
+    "total_trades": 21,
+    "win_rate_pct": 61.9,
+    "profit_factor": 5.134,
+    "net_pnl": 3515.9,
+    "final_balance": 13515.9,
+    "outcomes": {
+      "TP3": 11,
+      "BE": 1,
+      "TIMEOUT": 1,
+      "SL": 8
+    }
+  },
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0
+  }
+}
