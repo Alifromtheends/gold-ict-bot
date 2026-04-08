@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Football Match Scanner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #060a0f;
+      --surface: #0d1421;
+      --card: #111827;
+      --border: #1f2a3a;
+      --text: #e5edf7;
+      --dim: #7b8aa0;
+      --green: #00e676;
+      --red: #ff4560;
+      --yellow: #ffd700;
+      --blue: #2979ff;
+      --purple: #d946ef;
+      --r: 12px;
+    }
+    html { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; }
+    body {
+      min-height: 100vh;
+      padding: 16px 20px 28px;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -20%, #0c1f3f 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%, #0a1f10 0%, transparent 60%),
+        var(--bg);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title span { color: var(--dim); font-weight: 400; font-size: 12px; }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .pill.live { color: var(--green); border-color: #00e67655; background: #00e67618; }
+    .pill.ht { color: var(--yellow); border-color: #ffd70055; background: #ffd70018; }
+    .pill.ft { color: var(--red); border-color: #ff456055; background: #ff456018; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .dot.blink { animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1000px) { .summary { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .summary { grid-template-columns: 1fr; } }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 1.3px; }
+    .stat-value { font-size: 20px; font-weight: 700; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px;
+    }
+    .card-title {
+      font-size: 10px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 10px;
+    }
+
+    .match-card { padding: 14px; }
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .league { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    .scoreboard { display: grid; gap: 6px; margin-bottom: 8px; }
+    .team-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .team-name { font-weight: 600; }
+    .team-score { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .last-step {
+      font-size: 11px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .recent-steps { display: grid; gap: 4px; }
+    .step {
+      font-size: 11px;
+      color: var(--dim);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .step .min { width: 36px; font-family: 'JetBrains Mono', monospace; color: var(--text); }
+    .step .type { color: var(--text); }
+
+    .feed-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .feed-table th { text-align: left; color: var(--dim); font-weight: 500; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+    .feed-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .feed-table tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .ago { color: var(--dim); font-size: 10px; margin-left: 6px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 10px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .badge-goal { color: var(--green); border-color: #00e67655; background: #00e67615; }
+    .badge-shot { color: #7dd3fc; border-color: #38bdf855; background: #0ea5e915; }
+    .badge-pass { color: #a5b4fc; border-color: #818cf855; background: #6366f115; }
+    .badge-foul { color: var(--red); border-color: #ff456055; background: #ff456015; }
+    .badge-card { color: var(--yellow); border-color: #ffd70055; background: #ffd70015; }
+    .badge-corner { color: #fda4af; border-color: #fb718555; background: #f43f5e15; }
+    .badge-offside { color: #94a3b8; border-color: #64748b55; background: #64748b15; }
+    .badge-substitution { color: #34d399; border-color: #10b98155; background: #10b98115; }
+    .badge-save { color: #22d3ee; border-color: #06b6d455; background: #06b6d415; }
+    .badge-tackle { color: #c4b5fd; border-color: #a78bfa55; background: #8b5cf615; }
+    .badge-clearance { color: #fbbf24; border-color: #f59e0b55; background: #f59e0b15; }
+
+    footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--dim);
+      font-size: 11px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">⚽ Live Football Match Scanner <span>— step-by-step event scan</span></div>
+    <div class="status-row">
+      <div class="pill live" id="scanPill"><span class="dot blink"></span>Live scan</div>
+      <div class="pill" id="sourcePill">source</div>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="stat">
+      <div class="stat-label">Live matches</div>
+      <div class="stat-value" id="liveMatches">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Steps scanned</div>
+      <div class="stat-value" id="stepsScanned">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Events (5m)</div>
+      <div class="stat-value" id="events5m">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Scan delay</div>
+      <div class="stat-value" id="scanDelay">—</div>
+    </div>
+  </section>
+
+  <section class="grid" id="matchGrid">
+    <div class="card match-card">Loading matches...</div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-title">Event Stream</div>
+      <div id="eventFeed">Loading events...</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Recent Steps (per match)</div>
+      <div id="stepFeed">Loading steps...</div>
+    </div>
+  </section>
+
+  <footer>Last scan: <span id="lastScan">—</span></footer>
+
+  <script>
+    const iconFor = (e) => {
+      if (e.type === 'goal') return '⚽';
+      if (e.type === 'shot') return '🎯';
+      if (e.type === 'pass') return '↔';
+      if (e.type === 'foul') return '✋';
+      if (e.type === 'card') return e.card === 'red' ? '🟥' : '🟨';
+      if (e.type === 'corner') return '🚩';
+      if (e.type === 'offside') return '🚫';
+      if (e.type === 'substitution') return '🔁';
+      if (e.type === 'save') return '🧤';
+      if (e.type === 'tackle') return '🦶';
+      if (e.type === 'clearance') return '🛡️';
+      return '•';
+    };
+
+    const badgeClass = (e) => {
+      const t = e.type;
+      if (t === 'goal') return 'badge-goal';
+      if (t === 'shot') return 'badge-shot';
+      if (t === 'pass') return 'badge-pass';
+      if (t === 'foul') return 'badge-foul';
+      if (t === 'card') return 'badge-card';
+      if (t === 'corner') return 'badge-corner';
+      if (t === 'offside') return 'badge-offside';
+      if (t === 'substitution') return 'badge-substitution';
+      if (t === 'save') return 'badge-save';
+      if (t === 'tackle') return 'badge-tackle';
+      if (t === 'clearance') return 'badge-clearance';
+      return '';
+    };
+
+    const ago = (iso) => {
+      if (!iso) return '—';
+      const s = Math.floor((Date.now() - new Date(iso)) / 1000);
+      if (s < 5) return 'just now';
+      if (s < 60) return s + 's ago';
+      if (s < 3600) return Math.floor(s / 60) + 'm ago';
+      return Math.floor(s / 3600) + 'h ago';
+    };
+
+    const statusPill = (m) => {
+      if (m.status === 'LIVE') return `<span class="pill live">LIVE ${m.minute}'</span>`;
+      if (m.status === 'HT') return `<span class="pill ht">HT ${m.minute}'</span>`;
+      return `<span class="pill ft">FT</span>`;
+    };
+
+    function renderMatches(matches) {
+      if (!matches.length) return '<div class="card match-card">No live matches</div>';
+      return matches.map(m => {
+        const last = m.last_event;
+        const lastText = last ? `${last.minute}' ${iconFor(last)} ${last.type} — ${last.player}` : 'No steps yet';
+        const steps = (m.recent_events || []).slice().reverse().map(e =>
+          `<div class="step"><span class="min">${e.minute}'</span><span>${iconFor(e)}</span><span class="type">${e.type}</span><span>—</span><span>${e.player}</span></div>`
+        ).join('');
+        return `
+          <div class="card match-card">
+            <div class="match-head">
+              <div class="league">${m.league}</div>
+              ${statusPill(m)}
+            </div>
+            <div class="scoreboard">
+              <div class="team-row"><span class="team-name">${m.home}</span><span class="team-score">${m.score.home}</span></div>
+              <div class="team-row"><span class="team-name">${m.away}</span><span class="team-score">${m.score.away}</span></div>
+            </div>
+            <div class="stats-row">
+              <span>Shots ${m.shots.home}-${m.shots.away}</span>
+              <span>On Target ${m.shots_on_target.home}-${m.shots_on_target.away}</span>
+              <span>Poss ${m.possession.home}-${m.possession.away}</span>
+            </div>
+            <div class="last-step">Last step: ${lastText}</div>
+            <div class="recent-steps">${steps || '<span class="step">No steps yet</span>'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderFeed(feed) {
+      if (!feed.length) return '<div style="color:var(--dim);font-size:12px;text-align:center;padding:8px 0">No events yet</div>';
+      const rows = feed.slice(0, 40).map(e => `
+        <tr>
+          <td class="mono">#${e.seq}</td>
+          <td class="mono">${e.minute}' <span class="ago">${ago(e.created_at)}</span></td>
+          <td>${e.match}</td>
+          <td>${e.team_name}</td>
+          <td><span class="badge ${badgeClass(e)}">${iconFor(e)} ${e.type}</span></td>
+          <td>${e.detail}</td>
+        </tr>
+      `).join('');
+      return `<table class="feed-table">
+        <tr><th>Step</th><th>Time</th><th>Match</th><th>Team</th><th>Event</th><th>Detail</th></tr>
+        ${rows}
+      </table>`;
+    }
+
+    function renderStepsByMatch(matches) {
+      if (!matches.length) return '<div style="color:var(--dim);font-size:12px;text-align:center;padding:8px 0">No steps</div>';
+      return matches.map(m => {
+        const rows = (m.recent_events || []).slice().reverse().map(e => `
+          <div class="step"><span class="min">${e.minute}'</span><span>${iconFor(e)}</span><span class="type">${e.type}</span><span>—</span><span>${e.player}</span></div>
+        `).join('');
+        return `
+          <div style="margin-bottom:10px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:6px">${m.home} vs ${m.away}</div>
+            <div class="recent-steps">${rows || '<span class="step">No steps yet</span>'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    async function refresh() {
+      try {
+        const r = await fetch('/state?t=' + Date.now());
+        if (!r.ok) throw new Error('bad response');
+        const d = await r.json();
+
+        document.getElementById('sourcePill').textContent = d.source || 'source';
+        document.getElementById('liveMatches').textContent = d.live_matches ?? '—';
+        document.getElementById('stepsScanned').textContent = d.scan?.steps_scanned ?? '—';
+        document.getElementById('events5m').textContent = d.events_5m ?? '—';
+        document.getElementById('scanDelay').textContent = d.scan?.delay_ms ? d.scan.delay_ms + ' ms' : '—';
+        document.getElementById('lastScan').textContent = ago(d.timestamp);
+
+        document.getElementById('matchGrid').innerHTML = renderMatches(d.matches || []);
+        document.getElementById('eventFeed').innerHTML = renderFeed(d.feed || []);
+        document.getElementById('stepFeed').innerHTML = renderStepsByMatch(d.matches || []);
+      } catch (e) {
+        const pill = document.getElementById('scanPill');
+        pill.className = 'pill ft';
+        pill.textContent = 'Offline';
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
