@@ -1,0 +1,54 @@
+{
+  "symbol": "XAUUSD.s",
+  "correlated_symbol": "XAGUSD.s",
+
+  "timeframes": {
+    "structure": ["4h", "1h"],
+    "confirmation": "5m",
+    "entry": "1m"
+  },
+
+  "sessions": {
+    "asian":    {"start_utc": "00:00", "end_utc": "08:00"},
+    "london":   {"start_utc": "08:00", "end_utc": "12:00"},
+    "new_york": {"start_utc": "13:00", "end_utc": "17:00"}
+  },
+
+  "strategy": {
+    "swing_lookback_htf": 10,
+    "swing_lookback_ltf": 5,
+    "ema_period": 80,
+    "fib_extension_level": 0.79,
+    "eq_level": 0.5,
+    "sweep_wick_min_pips": 0.5,
+    "setup_expiry_minutes": 60,
+    "kill_zones_only": false,
+    "eq_tolerance_pct": 0.08,
+    "news_pause_minutes": 30,
+    "max_sl_pips": 30,
+
+    "adx_filter": true,
+    "adx_threshold": 20.0,
+    "macd_filter": true,
+    "macd_tolerance": 5.0,
+    "atr_period": 14,
+    "atr_sl_multiplier": 1.5
+  },
+
+  "risk": {
+    "risk_pct": 0.01,
+    "max_positions": 3,
+    "breakeven_rr": 1.0,
+    "min_rr": 1.2,
+    "max_sl_dollars": 50.0,
+    "min_sl_dollars": 2.0,
+    "default_lot": 0.01
+  },
+
+  "execution": {
+    "scan_interval_seconds": 15,
+    "candle_limit": 300,
+    "dry_run": false,
+    "log_file": "gold_bot.log"
+  }
+}

@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+*.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Runtime / generated state
+gold_state.json
+gold_bot.log
+bot.log
+*.log
+logs/
+
+# Large generated outputs (keep summary, not full trade lists)
+# gold_backtest_results.json is committed (it's the backtest artifact)
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Test cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
