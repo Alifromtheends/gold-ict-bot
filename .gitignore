@@ -22,6 +22,11 @@ bot.log
 *.log
 logs/
 
+# Live screen capture (runtime screenshots, not source)
+data/live_screen/
+*.png
+*.pid
+
 # Large generated outputs (keep summary, not full trade lists)
 # gold_backtest_results.json is committed (it's the backtest artifact)
 

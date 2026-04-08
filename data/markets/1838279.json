@@ -1,0 +1,32 @@
+{
+  "market_id": "1838279",
+  "question": "Will the highest temperature in Amsterdam be 22\u00b0C or higher on April 7?",
+  "city": "amsterdam",
+  "date": "2026-04-07",
+  "bucket": [
+    22.0,
+    999.0
+  ],
+  "forecast_temp": 60.1,
+  "sigma": 2.5,
+  "p_win": 1.0,
+  "ev": 0.979,
+  "entry_price": 0.006,
+  "shares": 1666.67,
+  "cost": 10.0,
+  "stop_price": 0.006,
+  "breakeven_triggered": true,
+  "yes_token_id": "34403054856520928251744946156746859987270835368686337058666932243297368530765",
+  "order_id": "0x961f602682b548c8cf8c5218f91140a73aede682eaa1ce46a1e2d09fe24b94c4",
+  "status": "closed_sl",
+  "pnl": -3.33,
+  "entered_at": "2026-04-06T10:23:52.095298",
+  "sources": {
+    "temp": 60.1,
+    "sources": 1,
+    "gfs": 60.1,
+    "metar": null
+  },
+  "exit_price": 0.004,
+  "closed_at": "2026-04-06T17:55:23.946547"
+}

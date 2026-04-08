@@ -1,0 +1,32 @@
+{
+  "market_id": "1842718",
+  "question": "Will the highest temperature in Paris be 28\u00b0C or higher on April 7?",
+  "city": "paris",
+  "date": "2026-04-07",
+  "bucket": [
+    28.0,
+    999.0
+  ],
+  "forecast_temp": 69.0,
+  "sigma": 2.5,
+  "p_win": 1.0,
+  "ev": 0.978,
+  "entry_price": 0.007,
+  "shares": 1428.57,
+  "cost": 10.0,
+  "stop_price": 0.007,
+  "breakeven_triggered": true,
+  "yes_token_id": "113280852675949332377113545007922470492244047248517354268293882556639571962456",
+  "order_id": "0xa6be1f2dd035acd51605cc514f74e9d477e087495b163e0dc63693b0de7602dd",
+  "status": "closed_sl",
+  "pnl": -1.43,
+  "entered_at": "2026-04-06T10:23:15.087269",
+  "sources": {
+    "temp": 69.0,
+    "sources": 1,
+    "gfs": 69.0,
+    "metar": null
+  },
+  "exit_price": 0.006,
+  "closed_at": "2026-04-06T17:55:27.375226"
+}

@@ -1,0 +1,27 @@
+{
+  "market_id": "1854674",
+  "question": "Will the highest temperature in Singapore be 34\u00b0C or higher on April 8?",
+  "city": "singapore",
+  "date": "2026-04-08",
+  "bucket": [
+    34.0,
+    999.0
+  ],
+  "forecast_temp": 90.3,
+  "sigma": 1.6,
+  "p_win": 1.0,
+  "ev": 0.91,
+  "entry_price": 0.075,
+  "shares": 72.07,
+  "cost": 5.41,
+  "stop_price": 0.075,
+  "breakeven_triggered": true,
+  "yes_token_id": "33592991223662041839183013597417705558672891131333913551966438963547798803282",
+  "order_id": "0xdaff6f09d92610c9aecd5b3f6ec1442479011dad8b2cec8b1c0aa15e509bba9c",
+  "status": "closed_sl",
+  "pnl": 0.0,
+  "entered_at": "2026-04-06T16:59:07.913669",
+  "sources": 3,
+  "exit_price": 0.075,
+  "closed_at": "2026-04-07T03:21:23.319377"
+}

@@ -1,0 +1,17 @@
+{
+  "balance": 80.0,
+  "max_bet": 10.0,
+  "min_ev": 0.05,
+  "max_price": 0.45,
+  "min_volume": 500,
+  "min_hours": 2.0,
+  "max_hours": 72.0,
+  "kelly_fraction": 0.25,
+  "max_slippage": 0.04,
+  "scan_interval": 3600,
+  "calibration_min": 20,
+  "sigma_default": 2.5,
+  "stop_loss_pct": 0.20,
+  "breakeven_pct": 0.20,
+  "dry_run": false
+}

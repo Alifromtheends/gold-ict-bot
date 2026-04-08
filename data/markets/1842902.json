@@ -1,0 +1,32 @@
+{
+  "market_id": "1842902",
+  "question": "Will the highest temperature in Tokyo be 24\u00b0C or higher on April 7?",
+  "city": "tokyo",
+  "date": "2026-04-07",
+  "bucket": [
+    24.0,
+    999.0
+  ],
+  "forecast_temp": 64.5,
+  "sigma": 2.5,
+  "p_win": 1.0,
+  "ev": 0.979,
+  "entry_price": 0.006,
+  "shares": 1345.74,
+  "cost": 8.07,
+  "stop_price": 0.006,
+  "breakeven_triggered": true,
+  "yes_token_id": "62655358954467395718788074736433765644410195335971927901376526265051080506242",
+  "order_id": "0xc4dccf7ef16117e5476d9c273650f6686b89265e707520d550f296b9b5c3e01a",
+  "status": "closed_sl",
+  "pnl": -3.36,
+  "entered_at": "2026-04-06T10:24:05.730374",
+  "sources": {
+    "temp": 64.5,
+    "sources": 1,
+    "gfs": 64.5,
+    "metar": null
+  },
+  "exit_price": 0.0035,
+  "closed_at": "2026-04-06T17:55:28.312989"
+}
